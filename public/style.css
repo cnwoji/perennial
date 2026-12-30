@@ -1,3 +1,8 @@
+/* The fonts live in the app, so no other site knows who is visiting */
+@font-face { font-family: "Leckerli One"; src: url("fonts/leckerli-one.ttf"); font-display: swap; }
+@font-face { font-family: "Delius Swash Caps"; src: url("fonts/delius-swash-caps.ttf"); font-display: swap; }
+@font-face { font-family: "Delius"; src: url("fonts/delius.ttf"); font-display: swap; }
+
 /* Each phase has its own colors for the sky, hills and page */
 body[data-phase="rest"] {
   --sky-top: #3b1747; --sky-low: #d3476a; --sun: #ffd9cf; --cloud: #7a2f63;
@@ -25,12 +30,12 @@ body[data-phase="shed"] {
 html { color-scheme: light; scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
-  font: 17px/1.5 ui-rounded, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 18px/1.5 Delius, ui-rounded, "Segoe UI", system-ui, sans-serif;
   transition: background 0.6s;
 }
-h1, h2, .logo { font-family: ui-rounded, "Arial Rounded MT Bold", "Segoe UI Variable Display", "Trebuchet MS", system-ui, sans-serif; font-weight: 700; line-height: 1.08; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(34px, 5.4vw, 60px); }
-h2 { font-size: 25px; }
+h1, h2, .logo { font-family: "Delius Swash Caps", Delius, ui-rounded, "Trebuchet MS", sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.8vw, 66px); }
+h2 { font-size: 28px; }
 p { margin: 8px 0; max-width: 62ch; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -38,7 +43,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Top menu, laid over the sky */
 header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 16px max(5vw, 16px); color: var(--on-sky); }
-.logo { font-size: 23px; text-decoration: none; }
+.logo { font-family: "Leckerli One", "Delius Swash Caps", cursive; font-size: clamp(34px, 3.6vw, 44px); text-decoration: none; }
 nav { display: flex; gap: 4px; }
 nav a { padding: 10px 14px; border-radius: 99px; text-decoration: none; font-weight: 600; }
 nav a[aria-current] { background: var(--paper); color: var(--ink); }
