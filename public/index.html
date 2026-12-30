@@ -27,7 +27,7 @@
         <div class="welcome-content">
           <div>
             <h1>Your cycle grows a garden</h1>
-            <p class="lead">Log a day, grow a plant. Your mood picks the flower.</p>
+            <p class="lead">Log a day, grow a plant. Your mood picks the flower, and someone new hops by every day.</p>
           </div>
           <form id="account-form" class="card">
             <h2 id="account-title">Welcome back</h2>
@@ -52,6 +52,7 @@
           <p id="cycle-day"></p>
           <h1 id="forecast-title"></h1>
           <p id="forecast-text" class="lead"></p>
+          <p id="visitor-text" role="status"></p>
         </div>
       </div>
       <div class="band columns">
@@ -82,6 +83,10 @@
     <!-- Every finished cycle -->
     <section id="gardens" class="view band page" hidden>
       <h1>Past gardens</h1>
+      <h2>Garden friends</h2>
+      <p>Log a day to add its visitor to your collection.</p>
+      <ul id="friends"></ul>
+      <h2>Finished cycles</h2>
       <div id="history"></div>
     </section>
 

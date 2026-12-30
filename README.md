@@ -12,6 +12,7 @@ A period tracker where your cycle grows a garden. Log a day, and a plant grows. 
 - Guesses your next period as a range of dates
 - Points out symptoms that keep showing up around the same day
 - Saves every finished cycle as its own little garden
+- Brings a new animal to visit each day, and saves the ones you meet
 - Gives each person their own login and private data
 
 ## What the garden means

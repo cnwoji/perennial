@@ -65,11 +65,18 @@ body.on-page nav a[aria-current] { background: var(--accent); color: #fff; }
 .lean { transition: transform 0.35s ease-out; }
 .sway { animation: sway 4.2s ease-in-out infinite alternate; }
 .sway.grow { animation: grow 1.1s cubic-bezier(0.3, 1.6, 0.5, 1); }
+#visitor-text { display: inline-block; margin-top: 14px; padding: 9px 18px; border-radius: 22px; background: var(--field); color: var(--ink); font-weight: 600; }
+.visitor { cursor: pointer; }
+.visitor:focus-visible { outline: 3px solid #fff; border-radius: 12px; }
+.hop { animation: breathe 1.8s ease-in-out infinite alternate; }
+.visitor.hello .hop { animation: hop 0.5s ease-out 2; }
 .rain { stroke: #ffc4d2; stroke-width: 2; stroke-linecap: round; opacity: 0.6; animation: rain 1.2s linear infinite; }
 .leaf { animation: fall 9s linear infinite; }
 .butterfly { animation: flutter 7s ease-in-out infinite alternate; }
 .wing { animation: flap 0.28s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes breathe { to { transform: scale(1.03, 0.97); } }
+@keyframes hop { 40% { transform: translateY(-34px) scale(0.95, 1.06); } 85% { transform: scale(1.1, 0.88); } }
 @keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes bob { to { transform: translateY(6px); } }
 @keyframes rain { from { translate: 0 -40px; opacity: 0; } 30% { opacity: 0.6; } to { translate: -30px 170px; opacity: 0; } }
@@ -133,6 +140,12 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); ma
 .page { max-width: 1080px; margin-inline: auto; padding-top: 112px; min-height: 80vh; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0 40px; }
 .facts b { display: block; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+#gardens h2 { margin-top: 34px; }
+#friends { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+#friends li { background: var(--field); border-radius: 22px; padding: 14px 10px; text-align: center; font-weight: 600; line-height: 1.3; }
+#friends svg { display: block; width: 100%; height: 100px; margin-bottom: 8px; }
+#friends .unmet svg { filter: brightness(0); opacity: 0.18; }
+#friends small { display: block; font-size: 15px; font-weight: 400; }
 .past { margin: 0 0 34px; } .past svg { display: block; width: 100%; border-radius: 22px; }
 .past h2 { font-size: 21px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; }
 .past-sky { fill: var(--sky-low); } .past-hill { fill: var(--mid); } .past-ground { fill: var(--front); } .past-seed { fill: var(--soil); }

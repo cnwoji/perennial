@@ -1,5 +1,6 @@
 import { flows, moods, symptoms } from "./choices.js";
 import { addDays, daysBetween } from "./cycle.js";
+import { drawVisitor } from "./visitors.js";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const many = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join("");
@@ -107,7 +108,7 @@ function gardenDays(cycle, today) {
 }
 
 // Draw the whole scene. Each day of the cycle has its own spot.
-export function drawGarden(svg, { cycle, entries, today, selected, justPlanted }) {
+export function drawGarden(svg, { cycle, entries, today, selected, justPlanted, visitor }) {
   const w = svg.clientWidth;
   const h = svg.clientHeight;
   if (!w || !h) return;
@@ -132,7 +133,9 @@ export function drawGarden(svg, { cycle, entries, today, selected, justPlanted }
     ${hill(w, h, 0.57, 0.12, "hill-far")}${hill(w, h, 0.61, -0.07, "hill-mid")}
     ${drawWeather(cycle.phase, w, h)}
     ${hill(w, h, 0.64, 0.035, "hill-front")}
-    ${spots.map((spot, i) => drawSpot(spot, byDay.get(spot.day), i, { today, selected, justPlanted })).join("")}`;
+    ${spots.map((spot, i) => drawSpot(spot, byDay.get(spot.day), i, { today, selected, justPlanted })).join("")}
+    ${visitor ? `<g class="visitor" transform="translate(${w * 0.9} ${h * 0.93}) scale(${(size * 1.25).toFixed(2)})" role="button" tabindex="0" aria-label="Say hello to ${visitor.name}">
+      <ellipse class="shadow" cx="4" cy="6" rx="30" ry="7"/><g class="hop">${drawVisitor(visitor)}</g></g>` : ""}`;
 }
 
 function drawSpot({ day, future, x, y, size }, entry, i, { today, selected, justPlanted }) {
@@ -176,8 +179,8 @@ export function followPointer(svg) {
 }
 
 // Throw a handful of petals into the air
-export function burst(svg, day) {
-  const spot = svg.querySelector(`[data-day="${day}"]`);
+export function burst(svg, target) {
+  const spot = svg.querySelector(target);
   if (!spot || calm.matches) return;
   const colors = ["#ff5d8a", "#ffc72e", "#a98bf0", "#ffffff"];
   for (let i = 0; i < 14; i++) {
