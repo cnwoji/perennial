@@ -99,6 +99,8 @@ $("account-switch").onclick = () => {
   $("password").autocomplete = making ? "new-password" : "current-password";
   if (making) $("password").minLength = 10;
   else $("password").removeAttribute("minlength");
+  // The form changed height, so draw the garden again to fit
+  showWelcome();
 };
 
 $("account-form").onsubmit = async (event) => {

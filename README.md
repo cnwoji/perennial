@@ -31,6 +31,13 @@ A period tracker where your cycle grows a garden. Log a day, and a plant grows. 
 
 The seasons follow your cycle: rain during your period, fresh green after it, full bloom around ovulation, and falling leaves before the next one.
 
+## Learn more
+
+- [Screens](docs/screens.md): every screen and what it is for
+- [Features](docs/features.md): what the app does and how each part works
+- [Inception deck](docs/inception-deck.pdf): why this project exists and where it is going
+- [Screen board](docs/screens/board.png): all the screens in one picture
+
 ## Try it
 
 You need [Node.js](https://nodejs.org) 24 or newer. There is nothing else to install.
@@ -64,6 +71,7 @@ npm test
 | public | The page, the garden drawings and the cycle math |
 | server | Logins, saving days and the database |
 | scripts | The demo garden |
+| docs | The screens, features and inception deck |
 | tests | Checks for the cycle math, logins and privacy |
 
 ## Your data

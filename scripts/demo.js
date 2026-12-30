@@ -15,7 +15,8 @@ const save = db.prepare(
   "INSERT INTO entries (user_id, day, flow, mood, energy, symptoms, note) VALUES (?, ?, ?, ?, ?, ?, ?)");
 const flowByDay = [3, 4, 3, 2, 1];
 const cycleLengths = [28, 30, 27, 29];
-const daysIntoCycle = 17;
+// Set DEMO_DAY to see another season, such as 3, 10 or 25
+const daysIntoCycle = Number(process.env.DEMO_DAY) || 17;
 
 // Start four cycles ago and fill in most days up to today
 let start = addDays(localToday(), -(cycleLengths.reduce((a, b) => a + b) + daysIntoCycle - 1));
