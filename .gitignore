@@ -1,0 +1,8 @@
+# Private data stays on the computer running the app
+data/
+
+# Other files that do not belong on GitHub
+node_modules/
+.env
+*.log
+.DS_Store
