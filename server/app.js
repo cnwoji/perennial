@@ -13,6 +13,7 @@ const fileTypes = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".ttf": "font/ttf",
 };
 
 // An error with a message that is safe to show the user
@@ -215,7 +216,7 @@ export function createApp(db, { secure = false } = {}) {
   async function sendFile(req, res, path) {
     const name = path === "/" ? "index.html" : path.slice(1);
     const type = fileTypes[extname(name)];
-    if (req.method !== "GET" || !type || !/^[a-z-]+\.[a-z]+$/.test(name)) throw new UserError(404, "Not found.");
+    if (req.method !== "GET" || !type || !/^(fonts\/)?[a-z-]+\.[a-z]+$/.test(name)) throw new UserError(404, "Not found.");
     try {
       const file = await readFile(join(publicFolder, name));
       res.setHeader("Cache-Control", "no-cache");

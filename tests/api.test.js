@@ -110,8 +110,14 @@ test("deleting an account removes everything", async () => {
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?").get(id).n, 0);
 });
 
+test("the fonts can be opened", async () => {
+  const res = await fetch(`${address}/fonts/delius.ttf`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "font/ttf");
+});
+
 test("private files cannot be opened", async () => {
-  for (const path of ["/../package.json", "/..%2fserver%2fapp.js", "/data/perennial.db"]) {
+  for (const path of ["/../package.json", "/..%2fserver%2fapp.js", "/data/perennial.db", "/fonts/../../package.json"]) {
     assert.equal((await call("GET", path)).status, 404);
   }
 });

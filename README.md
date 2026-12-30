@@ -79,6 +79,10 @@ npm test
 
 Right now the app runs on your own computer. For other people to log in, it needs a host that runs Node.js, keeps files between restarts and uses HTTPS. Set `NODE_ENV` to `production`, and set `DATABASE_FILE` to a place the host keeps.
 
+## Fonts
+
+The name uses Leckerli One. Headings use Delius Swash Caps, and everything else uses Delius. All three are free to share under the SIL Open Font License. Their licenses are in `public/fonts`.
+
 ## Good to know
 
 Dates are estimates. Please don't use them as birth control or medical advice.
