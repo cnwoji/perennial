@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perennial</title>
+  <meta name="description" content="A period tracker where your cycle grows a garden">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-phase="bloom">
+  <header>
+    <a class="logo" href="#today">Perennial</a>
+    <nav id="menu" hidden>
+      <a href="#today">Today</a>
+      <a href="#gardens">Past gardens</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Log in or make an account -->
+    <section id="welcome" class="view" hidden>
+      <div class="scene">
+        <svg id="welcome-garden" class="garden" aria-hidden="true"></svg>
+        <div class="welcome-content">
+          <div>
+            <h1>Your cycle grows a garden</h1>
+            <p class="lead">Log a day, grow a plant. Your mood picks the flower.</p>
+          </div>
+          <form id="account-form" class="card">
+            <h2 id="account-title">Welcome back</h2>
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="24">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required maxlength="200">
+            <p id="account-help" class="small" hidden>Use at least 10 characters and keep it somewhere safe. We don't ask for your email, so a lost password can't be reset.</p>
+            <p id="account-error" class="error" role="alert"></p>
+            <button class="main-button" id="account-button">Log in</button>
+            <button class="text-button" type="button" id="account-switch">New here? Make an account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- The living garden and today's log -->
+    <section id="today" class="view" hidden>
+      <div class="scene">
+        <svg id="garden" class="garden" role="group" aria-label="Your garden. Each plant is one day."></svg>
+        <div class="forecast">
+          <p id="cycle-day"></p>
+          <h1 id="forecast-title"></h1>
+          <p id="forecast-text" class="lead"></p>
+        </div>
+      </div>
+      <div class="band columns">
+        <form id="day-form">
+          <div class="day-picker">
+            <button type="button" id="day-before" aria-label="Day before">&#8592;</button>
+            <h2 id="day-title"></h2>
+            <button type="button" id="day-after" aria-label="Day after">&#8594;</button>
+            <input id="day-input" type="date" aria-label="Pick a date" required>
+          </div>
+          <fieldset><legend>How do you feel?</legend><div id="moods" class="moods"></div></fieldset>
+          <fieldset><legend>Flow</legend><div id="flows" class="flows"></div></fieldset>
+          <label for="energy" class="legend">Energy <span id="energy-text"></span></label>
+          <input id="energy" type="range" min="1" max="5">
+          <fieldset><legend>Anything else?</legend><div id="symptoms" class="chips"></div></fieldset>
+          <label for="note" class="legend">Note to self</label>
+          <textarea id="note" rows="3" maxlength="1000"></textarea>
+          <p id="day-status" role="status"></p>
+          <div class="buttons">
+            <button class="main-button" id="day-save">Plant this day</button>
+            <button class="text-button" type="button" id="day-clear">Clear this day</button>
+          </div>
+        </form>
+        <aside id="next"></aside>
+      </div>
+    </section>
+
+    <!-- Every finished cycle -->
+    <section id="gardens" class="view band page" hidden>
+      <h1>Past gardens</h1>
+      <div id="history"></div>
+    </section>
+
+    <section id="settings" class="view band page" hidden>
+      <h1 id="settings-title">Settings</h1>
+      <p id="settings-name"></p>
+      <form id="settings-form">
+        <h2>Your usual cycle</h2>
+        <p>A best guess is fine. Once you log a few periods, the app uses your real dates instead.</p>
+        <div class="fields">
+          <div><label for="last-start">First day of your last period</label><input id="last-start" type="date"></div>
+          <div><label for="cycle-length">Days from one period to the next</label><input id="cycle-length" type="number" min="20" max="60" required></div>
+          <div><label for="period-length">Days your period lasts</label><input id="period-length" type="number" min="1" max="12" required></div>
+        </div>
+        <p id="settings-status" role="status"></p>
+        <button class="main-button">Save</button>
+      </form>
+      <h2>Your data</h2>
+      <p>Only your account can see your days in the app. Whoever runs the app's server can open its database, so pick a host you trust.</p>
+      <div class="buttons"><a class="plain-button" href="/api/export" download>Download my data</a><button class="plain-button" id="logout">Log out</button></div>
+      <h2>Delete account</h2>
+      <p>This removes your account and every day you logged. It can't be undone.</p>
+      <form id="delete-form">
+        <label for="delete-password">Type your password to delete everything</label>
+        <input id="delete-password" type="password" autocomplete="current-password" required>
+        <p id="delete-error" class="error" role="alert"></p>
+        <button class="danger-button">Delete my account</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Dates are estimates. Please don't use them as birth control or medical advice.</footer>
+</body>
+</html>
