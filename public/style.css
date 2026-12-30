@@ -168,6 +168,7 @@ footer { padding: 20px max(5vw, 16px) 28px; font-size: 15px; }
 @media (max-width: 600px) {
   .moods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   header { padding-top: 12px; } nav { margin-left: -12px; } nav a { padding: 10px 12px; }
+  #today .scene { height: 800px; }
   .forecast { padding-top: 116px; } .page { padding-top: 136px; }
   .lead { font-size: 17px; }
   .day-picker h2 { flex: 1; font-size: 21px; } .day-picker input:not([type="range"]) { width: 100%; }
