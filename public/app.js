@@ -1,6 +1,7 @@
 import { flows, moods, symptoms } from "./choices.js";
 import { addDays, findPatterns, isDay, localToday, phaseFor, readCycle } from "./cycle.js";
 import { getForecast } from "./forecast.js";
+import { drawVisitor, findFriends, visitorFor } from "./visitors.js";
 import { burst, drawGarden, drawPastGarden, drawPlant, followPointer, showDate } from "./garden.js";
 
 const $ = (id) => document.getElementById(id);
@@ -125,10 +126,16 @@ function showToday() {
   const cycle = currentCycle();
   const forecast = getForecast(cycle, findPatterns(entries, cycle));
   document.body.dataset.phase = cycle.phase;
-  $("cycle-day").textContent = cycle.day ? `Day ${cycle.day}. ${phaseNames[cycle.phase]}` : "Welcome";
+  const hour = new Date().getHours();
+  const hello = hour < 5 || hour > 17 ? "Good evening" : hour < 12 ? "Good morning" : "Good afternoon";
+  $("cycle-day").textContent = `${hello}, ${user.username}${cycle.day ? `. Day ${cycle.day}, ${phaseNames[cycle.phase].toLowerCase()}` : ""}`;
   $("forecast-title").textContent = forecast.title;
   $("forecast-text").textContent = forecast.text;
-  drawGarden($("garden"), { cycle, entries, today: localToday(), selected, justPlanted });
+  const visitor = visitorFor(user.username, localToday());
+  $("visitor-text").textContent = entryFor(localToday())
+    ? `${visitor.name} loves your garden today.`
+    : `${visitor.name} is visiting! Log today to add them to your friends.`;
+  drawGarden($("garden"), { cycle, entries, today: localToday(), selected, justPlanted, visitor });
   justPlanted = null;
   showNext(cycle);
   if (!changed) fillForm();
@@ -244,7 +251,8 @@ $("day-form").onsubmit = async (event) => {
   if (!(await saveDay())) return;
   showToday();
   $("garden").scrollIntoView({ block: "start" });
-  burst($("garden"), selected);
+  burst($("garden"), `[data-day="${selected}"]`);
+  greetVisitor();
 };
 $("day-before").onclick = () => pickDay(addDays(selected, -1));
 $("day-after").onclick = () => pickDay(addDays(selected, 1));
@@ -262,12 +270,24 @@ $("day-clear").onclick = async () => {
   }
 };
 
+// The visitor does a little hop
+function greetVisitor() {
+  const visitor = $("garden").querySelector(".visitor");
+  visitor.classList.add("hello");
+  setTimeout(() => visitor.classList.remove("hello"), 1000);
+}
+
 // Tap a plant to open that day
 async function tapGarden(event) {
+  if (event.target.closest?.(".visitor")) {
+    $("visitor-text").textContent = visitorFor(user.username, localToday()).says;
+    burst($("garden"), ".visitor");
+    return greetVisitor();
+  }
   const day = event.target.closest?.(".spot")?.dataset.day;
   if (!day) return;
   await pickDay(day);
-  burst($("garden"), day);
+  burst($("garden"), `[data-day="${day}"]`);
   $("garden").querySelector(`[data-day="${day}"]`)?.focus({ preventScroll: true });
 }
 $("garden").onclick = tapGarden;
@@ -282,6 +302,9 @@ $("garden").onkeydown = (event) => {
 function showGardens() {
   const cycle = currentCycle();
   document.body.dataset.phase = cycle.phase;
+  $("friends").innerHTML = findFriends(user.username, entries).map((friend) => `
+    <li class="${friend.visits ? "" : "unmet"}"><svg viewBox="-48 -96 96 106" aria-hidden="true">${drawVisitor(friend)}</svg>
+    ${friend.visits ? friend.name : "Not met yet"}<small>${friend.visits ? `${friend.visits} ${friend.visits === 1 ? "visit" : "visits"}` : friend.rare ? "Very rare" : "Keep planting"}</small></li>`).join("");
   if (!cycle.lengths.length) {
     $("history").innerHTML = "<p>Your first finished cycle will show up here as its own little garden. Keep planting.</p>";
     return;
