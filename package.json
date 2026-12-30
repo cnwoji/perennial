@@ -1,0 +1,14 @@
+{
+  "name": "perennial",
+  "version": "1.0.0",
+  "description": "A period tracker where your cycle grows a garden",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test"
+  }
+}
